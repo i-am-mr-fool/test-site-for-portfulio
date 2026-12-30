@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0b">
+  <title>Work — NAHID</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .work-page{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:clamp(64px,10vw,120px) 0 90px}
+    .work-page-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:42px}
+    .work-page h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-.055em;margin:18px 0 0}
+    .work-page h1 em{font-style:normal;color:var(--lime,#c8f169)}
+    .work-intro{max-width:260px;color:var(--muted,#a5a89f);font-size:13px;line-height:1.8;margin:0 0 5px}
+    .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}
+    .work-slot{min-width:0}
+    .work-frame{position:relative;aspect-ratio:16/9;border:1px dashed rgba(200,241,105,.34);border-radius:12px;background:linear-gradient(145deg,#151a16,#0e100f);display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .work-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(200,241,105,.07),transparent 48%);pointer-events:none}
+    .work-frame-inner{position:relative;text-align:center;color:rgba(235,239,228,.65)}
+    .work-frame-inner span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:12px}
+    .work-frame-inner strong{font-size:26px;font-weight:500;color:var(--lime,#c8f169);letter-spacing:-.04em}
+    .work-slot h2{font-size:15px;font-weight:500;margin:13px 0 0;color:var(--text,#f4f4ef)}
+    .work-slot p{font-size:11px;color:var(--muted,#969a91);margin:5px 0 0}
+    .work-back{display:inline-flex;margin-top:46px;color:var(--lime,#c8f169);text-decoration:none;font-size:13px}
+    @media(max-width:680px){.work-page{width:min(100% - 36px,540px)}.work-page-head{display:block}.work-intro{margin-top:18px}.work-grid{grid-template-columns:1fr;gap:24px}}
+  </style>
+</head>
+<body>
+  <main class="work-page">
+    <div class="work-page-head">
+      <div>
+        <p class="eyebrow"><span class="tiny-line"></span> MY SELECTED WORK</p>
+        <h1>Things I've <em>created.</em></h1>
+      </div>
+      <p class="work-intro">A space for the videos, edits, and motion pieces I create. New work will appear here.</p>
+    </div>
+    <section class="work-grid" aria-label="Four video project placeholders">
+      <article class="work-slot">
+        <div class="work-frame"><div class="work-frame-inner"><strong>01</strong><span>Video coming soon</span></div></div>
+        <h2>Project One</h2><p>Video project placeholder</p>
+      </article>
+      <article class="work-slot">
+        <div class="work-frame"><div class="work-frame-inner"><strong>02</strong><span>Video coming soon</span></div></div>
+        <h2>Project Two</h2><p>Video project placeholder</p>
+      </article>
+      <article class="work-slot">
+        <div class="work-frame"><div class="work-frame-inner"><strong>03</strong><span>Video coming soon</span></div></div>
+        <h2>Project Three</h2><p>Video project placeholder</p>
+      </article>
+      <article class="work-slot">
+        <div class="work-frame"><div class="work-frame-inner"><strong>04</strong><span>Video coming soon</span></div></div>
+        <h2>Project Four</h2><p>Video project placeholder</p>
+      </article>
+    </section>
+    <a class="work-back" href="index.html">← Back to home</a>
+  </main>
+</body>
+</html>
