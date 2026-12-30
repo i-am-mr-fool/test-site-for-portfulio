@@ -5,15 +5,23 @@ toggle?.addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(open));
   nav.classList.toggle('open', open);
 });
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  nav.classList.remove('open');
+const closeMenu = () => {
+  nav?.classList.remove('open');
   toggle?.setAttribute('aria-expanded', 'false');
+};
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  closeMenu();
 }));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeMenu();
+});
+document.addEventListener('click', event => {
+  if (!toggle?.contains(event.target) && !nav?.contains(event.target)) closeMenu();
+});
 const year = document.getElementById('year');
 if (year) year.textContent = new Date().getFullYear();
 
-/* Reveal content as it enters the viewport, and hide it again when it leaves.
-   This works in both scroll directions instead of revealing each item only once. */
+/* Reveal content once, when it first enters the viewport. */
 const revealTargets = document.querySelectorAll(
   'main > section, .recent-work-head, .recent-work-frame, .tool, ' +
   '.section-heading, .process-step, .about-visual, .about-content, ' +
@@ -27,7 +35,9 @@ if (reduceMotion) {
   revealTargets.forEach(el => el.classList.add('reveal'));
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
     });
   }, {
     threshold: 0.12,
@@ -56,6 +66,13 @@ if (reduceMotion) {
     });
   };
 
+  const updateControls = () => {
+    previous.disabled = viewport.scrollLeft <= 1;
+    next.disabled = viewport.scrollLeft + viewport.clientWidth >= viewport.scrollWidth - 1;
+  };
+  viewport.addEventListener('scroll', updateControls, { passive: true });
+  window.addEventListener('resize', updateControls);
   previous.addEventListener('click', () => scrollByFrame(-1));
   next.addEventListener('click', () => scrollByFrame(1));
+  updateControls();
 })();

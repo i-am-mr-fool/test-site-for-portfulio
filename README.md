@@ -1,6 +1,6 @@
 # Nahid — Video Editor Portfolio
 
-A responsive, single-page portfolio starter built with plain HTML, CSS and JavaScript. It is ready for GitHub Pages.
+A responsive portfolio built with plain HTML, CSS and JavaScript. It is ready for GitHub Pages and does not require a build step or external font downloads.
 
 ## Publish with GitHub Pages
 1. Download and unzip the project.
@@ -10,10 +10,10 @@ A responsive, single-page portfolio starter built with plain HTML, CSS and JavaS
 5. Open your published Pages URL after deployment finishes.
 
 ## Personalize before publishing
-- In `index.html`, change the name, bio, service copy and contact email (`hello@your-email.com`).
-- Replace the four sample project cards in the `#work` section with your real project links and thumbnails. The current artwork is CSS placeholder artwork.
-- Replace the `YOUR PHOTO` block in the About section with your portrait. You can use an image such as `assets/nahid.jpg` and an `<img>` element.
-- Replace the Instagram, YouTube and Behance `href="#"` values with your profile links.
+- In `index.html`, update the name, bio and service copy as needed. The contact button currently uses `mdnahidislam141894@gmail.com`.
+- Replace the project placeholders in `work.html` with real work, links and thumbnails.
+- Replace `assets/nahid-portrait.webp` with an updated portrait if needed.
+- Update the YouTube profile link in `index.html` when your channel changes.
 - Edit colors in the `:root` section at the top of `style.css`. The accent is currently lime green (`--lime`).
 
 ## Notes
