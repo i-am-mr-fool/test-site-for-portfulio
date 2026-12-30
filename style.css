@@ -13,22 +13,48 @@
 @media(max-width:480px){.section-wrap{padding-left:6%;padding-right:6%}.hero{min-height:610px}.availability{font-size:9px}.hero-kicker{font-size:8px}.hero h1{font-size:56px}.hero-actions{gap:18px;flex-wrap:wrap;justify-content:center}.button{padding:14px 17px}.hero-bottom{left:6%;right:6%;letter-spacing:.5px}.hero-bottom>span{max-width:150px;text-align:left;line-height:1.5}.scroll-cue{max-width:120px;text-align:right;line-height:1.5}.project-grid{grid-template-columns:1fr}.project-art{height:220px}.service{grid-template-columns:38px 1fr 20px;padding:22px 0}.service h3{font-size:17px}.service p{font-size:11px}.process-grid{grid-template-columns:1fr;gap:28px;margin-top:35px}.process-step{display:grid;grid-template-columns:42px 1fr;column-gap:15px}.process-step>span{grid-row:span 2;margin:0}.process-step h3{align-self:end}.process-step p{grid-column:2}.contact h2{font-size:49px;letter-spacing:-2px}.contact-note{display:block;margin:15px 0 0}.socials{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
-
-/* Custom NS brand logo */
+/* Brand mark */
 .brand{display:inline-flex;align-items:center;gap:10px}
-.brand-logo{display:block;width:38px;height:38px;object-fit:cover;border-radius:50%;box-shadow:0 0 22px rgba(55,255,133,.18);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-.brand:hover .brand-logo{transform:rotate(-8deg) scale(1.07);box-shadow:0 0 28px rgba(55,255,133,.34)}
+.brand-logo{display:block;width:38px;height:38px;object-fit:cover;border-radius:50%;box-shadow:0 0 22px rgba(55,255,133,.18);transition:transform .35s ease,box-shadow .35s ease}
+.brand:hover .brand-logo{transform:scale(1.05);box-shadow:0 0 28px rgba(55,255,133,.30)}
 .brand-word{display:inline-block}
 .footer .brand-logo{width:34px;height:34px}
-@media (max-width:600px){.brand-logo{width:34px;height:34px}.footer .brand-logo{width:31px;height:31px}}
 
-/* Keep the toolkit heading on a single line */
-.toolkit h2{white-space:nowrap;font-size:clamp(24px,3.4vw,38px);letter-spacing:-2.2px}
+/* About portrait: balanced 3:4 frame, consistent crop, subtle radius */
+.about-visual{display:flex;align-items:center;justify-content:center;padding:54px 7%;min-height:560px}
+.about-visual .portrait-placeholder{
+  position:relative;
+  inset:auto;
+  display:block;
+  width:min(100%,390px);
+  aspect-ratio:3 / 4;
+  height:auto;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid rgba(200,241,105,.22);
+  border-radius:18px;
+  background:#111510;
+  box-shadow:0 22px 70px rgba(0,0,0,.28);
+}
+.about-visual .portrait-placeholder img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  object-fit:cover;
+  object-position:center 34%;
+  border:0;
+  border-radius:inherit;
+}
+.about-stamp{z-index:2;bottom:38px;left:8%}
 
-
-/* About section portrait */
-.about-visual .portrait-placeholder{position:relative;overflow:hidden;background:#111510}
-.about-visual .portrait-placeholder img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;object-position:center 36%;border:1px solid rgba(235,240,225,.12)}
-@media (max-width:700px){
-  .about-visual .portrait-placeholder img{min-height:340px;object-position:center 32%}
+@media(max-width:760px){
+  .about-visual{min-height:0;padding:42px 8% 30px}
+  .about-visual .portrait-placeholder{width:min(100%,340px);aspect-ratio:3 / 4}
+  .about-visual .portrait-placeholder img{object-position:center 32%}
+  .about-stamp{bottom:22px;left:7%;width:76px;height:76px}
+}
+@media(max-width:480px){
+  .toolkit h2{white-space:normal}
+  .about-visual{padding-left:9%;padding-right:9%}
 }
