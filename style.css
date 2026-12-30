@@ -76,3 +76,19 @@
 @media(max-width:760px){
   .about-content h2{font-size:clamp(34px,8vw,48px);letter-spacing:-1.8px}
 }
+
+
+/* About heading: two deliberate lines with highlighted final words */
+.about-content h2 .about-heading-line{
+  display:block;
+  white-space:nowrap;
+}
+.about-content h2 .about-heading-line em{
+  color:var(--lime);
+  font-style:normal;
+}
+@media(max-width:520px){
+  .about-content h2 .about-heading-line{
+    white-space:normal;
+  }
+}
