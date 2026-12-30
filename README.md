@@ -12,7 +12,7 @@ A responsive, single-page portfolio starter built with plain HTML, CSS and JavaS
 ## Personalize before publishing
 - In `index.html`, change the name, bio, service copy and contact email (`hello@your-email.com`).
 - Replace the four sample project cards in the `#work` section with your real project links and thumbnails. The current artwork is CSS placeholder artwork.
-- The About section already uses `assets/nahid-portrait.webp` in a responsive 3:4 portrait frame. Replace that asset if you want to use a different photo.
+- Replace the `YOUR PHOTO` block in the About section with your portrait. You can use an image such as `assets/nahid.jpg` and an `<img>` element.
 - Replace the Instagram, YouTube and Behance `href="#"` values with your profile links.
 - Edit colors in the `:root` section at the top of `style.css`. The accent is currently lime green (`--lime`).
 
@@ -20,10 +20,3 @@ A responsive, single-page portfolio starter built with plain HTML, CSS and JavaS
 - No build tools or dependencies are required.
 - Google Fonts are loaded online; system fallbacks are included.
 - The layout includes a mobile navigation menu, scroll reveal animations and reduced-motion support.
-
-
-## Updated version
-- The About portrait now uses a consistent 3:4 crop with rounded corners.
-- Repeated CSS patch blocks were consolidated.
-- Mobile navigation closes after choosing a link, pressing Escape, or clicking outside the menu.
-- Reveal animations respect the reduced-motion accessibility setting.
