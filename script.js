@@ -9,18 +9,34 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   nav.classList.remove('open');
   toggle?.setAttribute('aria-expanded', 'false');
 }));
-document.getElementById('year').textContent = new Date().getFullYear();
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      observer.unobserve(entry.target);
-    }
+/* Reveal content as it enters the viewport, and hide it again when it leaves.
+   This works in both scroll directions instead of revealing each item only once. */
+const revealTargets = document.querySelectorAll(
+  'main > section, .recent-work-head, .recent-work-frame, .tool, ' +
+  '.section-heading, .process-step, .about-visual, .about-content, ' +
+  '.contact-inner > *, .work-slot, .about-page-back'
+);
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduceMotion) {
+  revealTargets.forEach(el => el.classList.add('is-visible'));
+} else if ('IntersectionObserver' in window) {
+  revealTargets.forEach(el => el.classList.add('reveal'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: '0px 0px -5% 0px'
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
+  revealTargets.forEach(el => observer.observe(el));
+} else {
+  revealTargets.forEach(el => el.classList.add('is-visible'));
+}
 
 /* Recent work carousel controls */
 (() => {
